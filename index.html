@@ -656,7 +656,12 @@ const swapOnly=(a,b)=>{if(a.length!==b.length)return false;const df=[];for(let i
 const PR=P.map(([q,s])=>{const answers=s.split(",").map(a=>a.trim().split("|"));const n=answers.length,lt=Math.log10(CFG.top),le=Math.log10(CFG.end);
   /* demo distribution: #1 ≈ 46% (Bronze), #2 ≈ 36% (Silver), #3 ≈ 26% (Gold), #4 ≈ 18% (Platinum), then a smooth tail down to ≈0.02% */
   const HEAD=[46,36,26,18],l0=Math.log10(HEAD[HEAD.length-1]),hn=HEAD.length-1;
-  const pct=answers.map((_,i)=>i<hn?HEAD[i]:Math.pow(10,l0+Math.pow((i-hn)/Math.max(1,n-1-hn),CFG.curve)*(le-l0)));
+  let pct=answers.map((_,i)=>i<hn?HEAD[i]:Math.pow(10,l0+Math.pow((i-hn)/Math.max(1,n-1-hn),CFG.curve)*(le-l0)));
+  /* safeguard for every rift: if any of the 14 gems has no answer, spread answers evenly across all gem bands (order kept, rarest last) */
+  const hasAll=ps=>TIERS.every((_,t)=>ps.some(x=>tierOf(x)===t));
+  if(!hasAll(pct)&&n>=TIERS.length){pct=answers.map((_,i)=>{const t=Math.min(TIERS.length-1,Math.floor(i*TIERS.length/n)),hi=t?TIERS[t][1]:Math.min(50,CFG.top),lo=t<TIERS.length-1?TIERS[t+1][1]:CFG.end,
+    first=Math.ceil(t*n/TIERS.length),last=Math.ceil((t+1)*n/TIERS.length)-1,u=last>first?(i-first)/(last-first):.5;return Math.pow(10,Math.log10(hi*.98)+u*(Math.log10(lo*1.02)-Math.log10(hi*.98)))})}
+  if(!hasAll(pct))console.warn("Riftfall: prompt needs at least 14 answers to cover every gem —",q);
   const map=new Map(),disp=new Map();answers.forEach((al,i)=>al.forEach(a=>{const k=norm(a);if(k&&!map.has(k)){map.set(k,i);disp.set(k,a)}}));const ph=new Map();for(const k of map.keys()){const f=phon(k);if(!ph.has(f))ph.set(f,k)}return {q,answers,n,pct,map,disp,ph}});
 const lev=(a,b,max)=>{if(Math.abs(a.length-b.length)>max)return 99;let pr=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const c=[i];let best=i;for(let j=1;j<=b.length;j++){c[j]=Math.min(pr[j]+1,c[j-1]+1,pr[j-1]+(a[i-1]===b[j-1]?0:1));best=Math.min(best,c[j])}if(best>max)return 99;pr=c}return pr[b.length]};
 /* returns {i, kind}: kind "exact" | "auto" (slang, plurals, spacing, swapped/doubled letters, same-sounding spelling) | "confirm" (one letter off) ; i=-1 rejected, -2 empty */
