@@ -132,7 +132,7 @@ dialog.sheet::backdrop{background:rgba(5,4,14,.7)}
 <dialog class="sheet" id="dSet" aria-labelledby="setH">
   <div class="shd"><h2 id="setH">Settings</h2><button class="dclose" data-close aria-label="Close settings">✕</button></div>
   <div class="row"><div><b>Sound effects</b><span>Chimes, ticks and gem reveals</span></div><input type="range" min="0" max="100" id="sSfx" aria-label="Sound effects volume"></div>
-  <div class="row"><div><b>Music</b><span>Temple theme — full on the home page, faint during a dive</span></div><input type="range" min="0" max="100" id="sMus" aria-label="Music volume"></div>
+  <div class="row"><div><b>Music</b><span>Temple theme on the home page (off during a dive)</span></div><input type="range" min="0" max="100" id="sMus" aria-label="Music volume"></div>
   <div class="row"><div><b>Ambient sound</b><span>The rumble of the deep</span></div><input type="range" min="0" max="100" id="sAmb" aria-label="Ambient volume"></div>
   <div class="row"><div><b>Mute everything</b></div><button class="sw" role="switch" data-k="mute" aria-label="Mute everything"></button></div>
   <div class="row"><div><b>Colorblind mode</b><span>Numbers and patterns on realms, blue/orange for safe/too common</span></div><button class="sw" role="switch" data-k="cb" aria-label="Colorblind mode"></button></div>
@@ -708,7 +708,7 @@ function musTick(){if(!AC||!musOn)return;while(musNext<AC.currentTime+.2){const 
   musStep++;musNext+=SIX}}
 function startMusic(){if(!AC||musOn)return;if(!musG){musG=AC.createGain();musG.gain.value=0;musG.connect(AC.destination)}musOn=true;musNext=AC.currentTime+.1;musStep=0;clearInterval(musTO);musTO=setInterval(musTick,50);musicLevel()}
 function musicLevel(){if(!AC||!musG)return;
-  const lvl=SET.mute||bottomMode?0:(SET.mus/100)*(run&&!run.done?.12:.55);musG.gain.setTargetAtTime(lvl,AC.currentTime,.6)}
+  const home=!$("sMenu").hidden||!$("sAbyss").hidden||!$("sHall").hidden||!$("sColl").hidden;const lvl=SET.mute||bottomMode||!home?0:(SET.mus/100)*.28;musG.gain.setTargetAtTime(lvl,AC.currentTime,.6)}
 function setAmb(on){if(!AC||!amb)return;amb.gain.setTargetAtTime(on&&!SET.mute?.12*SET.amb/100:0,AC.currentTime,.5)}
 function tone(f,d=.1,type="square",v=.04,at=0){if(!AC||SET.mute||!SET.sfx)return;v*=SET.sfx/70;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 const SC=[523,659,784,1047,1319,1568,2093,2637];
@@ -1002,7 +1002,7 @@ function rail(lv){const ticks=[...$("rail").querySelectorAll("i")];ticks.forEach
 /* ================= GAME ================= */
 let run=null,timer=null,t0=0,lastSec=-1,revealFn=null,revealAt=0,revealTO=null;
 const SCR=["sMenu","sPlay","sOver","sBottom","sHall","sColl","sAbyss"];
-const show=id=>{for(const s of SCR)$(s).hidden=s!==id;if(innerWidth<=900&&id!=="sPlay")$("con").scrollIntoView({block:"nearest"})};
+const show=id=>{for(const s of SCR)$(s).hidden=s!==id;setTimeout(musicLevel,0);if(innerWidth<=900&&id!=="sPlay")$("con").scrollIntoView({block:"nearest"})};
 function setAcc(lv){document.documentElement.style.setProperty("--acc",REALMC[zoneOfLv(Math.max(1,Math.min(lv,CFG.levels)))])}
 function menu(){setTimeout(musicLevel,0);clearInterval(timer);hideReveal();clearTimeout(popTO);popFn=null;$("lvp").classList.remove("show");run=null;bottomMode=false;endlessView=false;elevY=0;$("btag").classList.remove("on");$("hNeed").hidden=true;$("hLv").textContent="LV 0/"+CFG.levels;$("hMode").textContent="depth";rail(0);setAcc(1);setAmb(true);
   const n=weekNo(),[wn,wc]=wkInfo(n);$("wkName").textContent=`RIFT ${pad(n)} · NOW OPEN`;$("wkTitle").textContent=wn;$("mapTitle").classList.remove("off");$("mtRift").textContent=`RIFT ${pad(n)}`;$("mtName").textContent=wn;$("weekCard").style.setProperty("--wk",wc);countdown();
