@@ -178,6 +178,7 @@ dialog.sheet::backdrop{background:rgba(5,4,14,.7)}
       <div class="chip"><b id="hLv">LV 1/40</b><span id="hZone">Surface</span></div>
       <div class="chip r"><b id="hDepth">0 m</b><span id="hMode">depth</span></div>
     </div>
+    <div class="mapTitle" id="mapTitle" aria-hidden="true"><span id="mtRift">RIFT 001</span><b id="mtName">The Mayan Underworld</b></div>
     <div class="chip need" id="hNeed" hidden>Survive: top 50% rarest</div>
 
 <style>
@@ -268,7 +269,13 @@ p{margin:0}
 .week .px{font-size:13px;color:var(--wk,#35e0b5)}
 .thr{display:flex;flex-wrap:wrap;gap:6px}
 .thr span{font:400 12px Silkscreen,monospace;padding:4px 8px;border-radius:10px;background:#11152a;border:2px solid #2c3358;white-space:nowrap}
-.wsub{font:800 15px Nunito,sans-serif;color:var(--ink);margin-top:-6px}
+.wsub{font:800 15px Nunito,sans-serif;color:var(--dim);margin-top:-6px}
+.wkTitle{font:700 clamp(24px,2.6vw,31px)/1.1 Silkscreen,monospace;color:var(--wk,#ffcf3f);text-shadow:0 3px 0 var(--line),0 0 18px color-mix(in srgb,var(--wk,#ffcf3f) 70%,transparent);text-wrap:balance;margin:-2px 0 2px}
+.mapTitle{position:absolute;left:50%;top:62px;transform:translateX(-50%);text-align:center;padding:8px 18px 10px;border-radius:16px;background:linear-gradient(180deg,rgba(58,26,8,.86),rgba(22,8,2,.86));border:3px solid var(--line);box-shadow:0 0 0 2px #ffcf3f inset,0 0 26px rgba(255,207,63,.55);pointer-events:none;white-space:nowrap;transition:opacity .4s}
+.mapTitle span{display:block;font:400 11px Silkscreen,monospace;color:#ffe9a8;letter-spacing:.1em}
+.mapTitle b{display:block;font:700 clamp(18px,2.4vw,26px)/1.15 Silkscreen,monospace;color:#ffcf3f;text-shadow:0 3px 0 #070914,0 0 14px #ffb347}
+.mapTitle.off{opacity:0}
+@media(max-width:600px){.mapTitle{top:58px;padding:6px 12px}.mapTitle b{font-size:16px}}
 .abtab{background:linear-gradient(180deg,color-mix(in srgb,var(--wk,#3ff0d0) 30%,#252c4f),#252c4f);box-shadow:0 5px 0 var(--line),inset 0 3px 0 rgba(255,255,255,.12),0 0 18px color-mix(in srgb,var(--wk,#3ff0d0) 35%,transparent)}
 .sect{display:flex;flex-direction:column;gap:12px;padding-top:16px;border-top:3px dashed #2c3358}
 .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -296,9 +303,10 @@ p{margin:0}
       <h1>RIFTFALL</h1>
       <p class="dim" style="margin-top:-4px;font-size:18px">How rare can you go?</p>
       <div class="week" id="weekCard">
-        <div class="px" id="wkName">RIFT 001 · THE MAYAN UNDERWORLD</div>
-        <div class="wsub" id="wkSub">The Mayan Underworld</div>
-        <button class="btn" id="bDescent">BEGIN DESCENT<small id="wkReset">40 levels to the bottom</small></button>
+        <div class="px" id="wkName">RIFT 001 · NOW OPEN</div>
+        <div class="wkTitle" id="wkTitle">The Mayan Underworld</div>
+        <div class="wsub" id="wkSub">Eight realms beneath the jungle temples</div>
+        <button class="btn" id="bDescent">DESCEND IF YOU DARE<small id="wkReset">40 levels to the bottom</small></button>
       </div>
       <button class="btn sec abtab" id="bAbyss">THIS RIFT'S MAP<small id="abTabSub">0 of 8 realms discovered</small></button>
       <div class="grid3" style="grid-template-columns:repeat(2,minmax(0,1fr))">
@@ -519,7 +527,7 @@ const tierOf=p=>{let t=0;TIERS.forEach((x,i)=>{if(p<=x[1])t=i});return t};
 const gemLvl=ti=>Math.min(5,Math.floor(ti/2.6));
 const pctS=n=>n+"%";
 const THEMES={
- maya:{key:"maya",prompts:["Name a fruit", "Name a color", "Name a country in Europe", "Name an animal that lives in the ocean", "Name a sport", "Name a vegetable", "Name a planet, moon or dwarf planet", "Name a musical instrument", "Name a dog breed", "Name a part of the body", "Name a type of tree", "Name a famous painter", "Name a word that rhymes with CAT", "Name a dessert", "Name a US state or Canadian province", "Name a bird", "Name a board game", "Name a holiday", "Name a shape", "Name a chemical element", "Name a city in Asia", "Name a cheese", "Name a car brand", "Name a Greek god or goddess", "Name a flower", "Name a spice or herb", "Name a language", "Name a dinosaur", "Name a pizza topping", "Name a mythical creature", "Name a gemstone", "Name a breakfast food", "Name a type of weather", "Name a fish", "Name a fabric", "Name a famous scientist", "Name a cat breed", "Name an insect", "Name a kind of bread", "Name a constellation"],title:"The Mayan Underworld",sub:"Eight realms beneath the jungle temples",color:"#3ff0d0",bottom:"The Ceiba World Tree",
+ maya:{key:"maya",prompts:["Name a fruit", "Name a color", "Name a country in Europe", "Name an animal that lives in the ocean", "Name a sport", "Name a vegetable", "Name a planet, moon or dwarf planet", "Name a musical instrument", "Name a dog breed", "Name a part of the body", "Name a type of tree", "Name a famous painter", "Name a word that rhymes with CAT", "Name a dessert", "Name a US state or Canadian province", "Name a bird", "Name a board game", "Name a holiday", "Name a shape", "Name a chemical element", "Name a city in Asia", "Name a cheese", "Name a car brand", "Name a Greek god or goddess", "Name a flower", "Name a spice or herb", "Name a language", "Name a dinosaur", "Name a pizza topping", "Name a mythical creature", "Name a gemstone", "Name a breakfast food", "Name a type of weather", "Name a fish", "Name a fabric", "Name a famous scientist", "Name a cat breed", "Name an insect", "Name a kind of bread", "Name a constellation"],title:"The Mayan Underworld",sub:"Eight realms beneath the jungle temples",color:"#ffcf3f",realmColors:["#4fc35a","#2fe6c8","#ffa53a","#3d8bff","#c8ff3a","#ff4a1f","#c45cff","#ffcf3f"],bottom:"The Ceiba World Tree",
   lore:"At the root of the Mayan Underworld grows the Ceiba, the World Tree. Its roots drink from every cenote above you and its branches hold up the sky. The Lords of the Underworld say only those who name what others forget may climb it home.",
   zones:[
    {n:"Cenote Mouth",bg:"#1d3a28",bg2:"#0c1f14",wall:"#55603e",wl:"#9cb36e",acc:"#ffd166",dark:.5,wf:1},
@@ -544,7 +552,7 @@ const THEMES={
 const WEEK_THEMES=["maya","caverns"]; /* one entry per rift (a new rift opens every 3 days), in order; add a theme object above for each new rift */
 const themeOf=n=>THEMES[WEEK_THEMES[(n-1)%WEEK_THEMES.length]];
 const TH=themeOf(Math.max(1,Math.floor((Date.now()-Date.UTC(2026,11,3,5))/2592e5)+1));
-const ZONES=TH.zones;
+const ZONES=TH.zones;if(TH.realmColors)REALMC.splice(0,8,...TH.realmColors);
 
 /* ================= QUESTION BANK: answers ordered most → least common; a|b = aliases ================= */
 const P=[
@@ -862,11 +870,28 @@ function goldTemple(x,y,t){const W_=150,th=12,st="#e0a92e";orb(x,y-60,120,"#ffcf
   const pu=.6+.4*Math.sin(t/400);orb(x,ty-12,34,"#fff3b0",.55*pu);k2.beginPath();k2.rect(x-8,ty-20,16,20);k2.fillStyle=`rgba(255,243,176,${.6+.4*pu})`;k2.fill();k2.strokeStyle=OL;k2.stroke();
   for(const d of[-1,1]){k2.beginPath();k2.rect(x+d*40-4,ty-6,8,10);k2.fillStyle="#d79a1f";k2.fill();k2.stroke();flame(x+d*40,ty-6,4,t,d*3)}
   for(let i=0;i<6;i++){const a=-Math.PI/2+(i-2.5)*.28+Math.sin(t/2500+i)*.04;k2.strokeStyle=`rgba(255,226,122,${.12*pu})`;k2.lineWidth=6;k2.beginPath();k2.moveTo(x,ty-12);k2.lineTo(x+Math.cos(a)*220,ty-12+Math.sin(a)*220);k2.stroke()}}
+/* ---- Mayan surface: jungle, pyramids, palms, vines and two golden tikis guarding the shaft ---- */
+function jungleSurface(gy,t){const sk=k2.createLinearGradient(0,gy-190,0,gy);sk.addColorStop(0,"#0c3a32");sk.addColorStop(.55,"#3f8f6a");sk.addColorStop(1,"#ffd27a");k2.fillStyle=sk;k2.fillRect(0,0,W,gy);
+  orb(124,gy-74,56,"#ffe08a",.6);k2.fillStyle="#fff1b8";k2.beginPath();k2.arc(124,gy-74,12,0,7);k2.fill();k2.strokeStyle=OL;k2.lineWidth=.8;k2.stroke();
+  for(const [bx,sc,c,m] of [[148,.7,"#7d8a6a","#5f8a4a"],[46,1,"#6f7d5a","#4f8a3f"]]){const by=gy-20;for(let i=0;i<6;i++){const w=(54-i*8)*sc,hh_=7*sc;k2.beginPath();k2.rect(bx-w/2,by-(i+1)*hh_,w,hh_);k2.fillStyle=i%2?c:mix(c,"#000000",.08);k2.fill();k2.strokeStyle=OL;k2.lineWidth=.8;k2.stroke();
+      k2.fillStyle=m;k2.fillRect(bx-w/2+((i*7)%9)*sc,by-(i+1)*hh_,6*sc,2*sc)}
+    k2.beginPath();k2.rect(bx-4*sc,by-6*7*sc,8*sc,6*7*sc);k2.fillStyle=mix(c,"#000000",.2);k2.fill();k2.stroke();k2.beginPath();k2.rect(bx-7*sc,by-6*7*sc-9*sc,14*sc,9*sc);k2.fillStyle=c;k2.fill();k2.stroke();k2.beginPath();k2.rect(bx-2*sc,by-6*7*sc-6*sc,4*sc,6*sc);k2.fillStyle="#1a1206";k2.fill()}
+  const canopy=(base,col,r0,seed)=>{k2.beginPath();for(let x=-14;x<=W+14;x+=11){const r=r0+hh(x,seed)*r0*.7;k2.moveTo(x+r,gy-base);k2.arc(x,gy-base,r,0,7)}k2.fillStyle=col;k2.fill();k2.strokeStyle=OL;k2.lineWidth=.8;k2.stroke();k2.fillStyle=col;k2.fillRect(-14,gy-base,W+28,base+2)};
+  canopy(24,"#2f7a4a",9,3);canopy(12,"#1f5a38",8,7);
+  for(let i=0;i<14;i++){const fx=(hh(i,11)*W+Math.sin(t/1700+i)*8),fy=gy-30-hh(i,12)*60+Math.sin(t/900+i*2)*5,pu=.4+.6*Math.abs(Math.sin(t/500+i*3));orb(fx,fy,4,"#e8ff7a",.7*pu)}
+  for(const [px0,dir] of [[6,1],[174,-1]]){const tx=px0+dir*16,ty=gy-78;k2.beginPath();k2.moveTo(px0,gy);k2.quadraticCurveTo(px0+dir*2,gy-40,tx,ty);k2.strokeStyle=OL;k2.lineWidth=5.5;k2.stroke();k2.strokeStyle="#8a6040";k2.lineWidth=4;k2.stroke();
+    k2.strokeStyle="rgba(58,36,20,.6)";k2.lineWidth=.6;for(let i=1;i<9;i++){const u=i/9,xx=px0+dir*2*2*u*(1-u)+(tx-px0)*u*u,yy=gy-80*u;k2.beginPath();k2.moveTo(xx-2,yy);k2.lineTo(xx+2,yy+1);k2.stroke()}
+    const sw=Math.sin(t/1500+px0)*.06;for(let j=0;j<7;j++)leaf(tx,ty,26+(j%3)*4,-Math.PI+j*.52+sw,j%2?"#3fa34d":"#5cc46d");circ(tx,ty+2,2.4,"#6b4a2f")}
+  for(let i=0;i<5;i++){const vx=22+i*35+hh(i,21)*10,L=28+hh(i,22)*40;k2.beginPath();k2.moveTo(vx,-2);for(let y=0;y<=L;y+=4)k2.lineTo(vx+Math.sin(y/9+t/1300+i)*2.2,y);k2.strokeStyle="#2f6b3a";k2.lineWidth=1.3;k2.stroke();
+    for(let y=6;y<L;y+=8)leaf(vx+Math.sin(y/9+t/1300+i)*2.2,y,6,(y/8)%2?.6:2.5,"#5cc46d")}
+  goldIdol(52,gy-.92*17-1,17,.08,t);goldIdol(128,gy-.92*17-1,17,.12,t);
+  for(const [fx,dir] of [[0,1],[W,-1]])for(let j=0;j<5;j++)leaf(fx,gy+1,18+j*2,dir>0?-1.4+j*.3:-1.74-j*.3,j%2?"#2f8f4a":"#4fae4a")}
 const hero=(o,sy,t)=>TH.key==="maya"?heroMaya(o,sy,t):heroCav(o,sy,t);
 function cartoon(camY,t){k2.setTransform(1,0,0,1,0,0);const yc=Math.max(0,camY+H/2),void_=endlessView&&yc>7*ZL;
   const gr=k2.createLinearGradient(0,0,0,c2.height);gr.addColorStop(0,camY<0?"#3b2a6b":css(zc(Math.max(0,camY),"bg","bg",0)));gr.addColorStop(1,css(zc(Math.max(0,camY+H),"bg2","bg2",0)));k2.fillStyle=gr;k2.fillRect(0,0,c2.width,c2.height);
   k2.setTransform(S,0,0,S,0,0);const acc=zc(yc,"acc","acc",0);
-  if(camY<0){const gy=-camY,sk=k2.createLinearGradient(0,gy-170,0,gy);sk.addColorStop(0,"#3b2a6b");sk.addColorStop(1,"#ff9e7a");k2.fillStyle=sk;k2.fillRect(0,0,W,gy);
+  if(camY<0&&TH.key==="maya")jungleSurface(-camY,t);
+  else if(camY<0){const gy=-camY,sk=k2.createLinearGradient(0,gy-170,0,gy);sk.addColorStop(0,"#3b2a6b");sk.addColorStop(1,"#ff9e7a");k2.fillStyle=sk;k2.fillRect(0,0,W,gy);
     orb(131,gy-52,46,"#ffb38a",.55);k2.fillStyle="#ffe0a3";k2.beginPath();k2.arc(131,gy-52,13,0,7);k2.fill();k2.strokeStyle=OL;k2.lineWidth=.9;k2.stroke();
     for(let i=0;i<4;i++){const cx=((i*72+t*.004)%280)-50,cy=gy-104+i*16;k2.fillStyle="#fff4f0";k2.beginPath();k2.arc(cx,cy,6,0,7);k2.arc(cx+8,cy-3,8,0,7);k2.arc(cx+17,cy,6,0,7);k2.rect(cx,cy,17,6);k2.strokeStyle=rgba("#3b2a6b",.7);k2.lineWidth=1.5;k2.stroke();k2.fill()}
     if(TH.key==="maya"){const bx=34,by=gy-20,st="#7a4a5a";for(let i=0;i<5;i++){const w=46-i*8;k2.beginPath();k2.rect(bx-w/2,by-(i+1)*6,w,6);k2.fillStyle=st;k2.fill();k2.strokeStyle=OL;k2.lineWidth=.8;k2.stroke()}k2.beginPath();k2.rect(bx-5,by-38,10,8);k2.fillStyle="#8a5a6a";k2.fill();k2.stroke();k2.beginPath();k2.rect(bx-3,by-30,6,30);k2.fillStyle="#5a3444";k2.fill();k2.stroke()}
@@ -894,7 +919,10 @@ function frame(t){
     const wl=(13+6*Math.sin(wy*.045)+4*Math.sin(wy*.11+1.3)+(hh(1,r)*3|0))*wf|0,wr=(13+6*Math.sin(wy*.05+2)+4*Math.sin(wy*.09+4)+(hh(2,r)*3|0))*wf|0;
     const c=colAt(wy,"wall"),e=colAt(wy,"wl");g.fillStyle=c;g.fillRect(0,sy,wl,2);g.fillRect(W-wr,sy,wr,2);g.fillStyle=e;g.fillRect(wl,sy,1,2);g.fillRect(W-wr-1,sy,1,2)}
   /* surface ground */
-  if(camY<14){const gy=-camY;px("#3a2a2a",0,gy,74,14);px("#3a2a2a",106,gy,74,14);px("#5fbf5a",0,gy,74,2);px("#5fbf5a",106,gy,74,2);
+  if(camY<14&&TH.key==="maya"){const gy=-camY;px("#3b2a1a",0,gy,74,14);px("#3b2a1a",106,gy,74,14);px("#4fae4a",0,gy,74,2);px("#4fae4a",106,gy,74,2);for(let x=0;x<W;x+=3)if(x<72||x>107)px("#7fd36b",x,gy-1-(hh(x,4)*2|0),1,1+(hh(x,4)*2|0));
+    for(const gx of [70,107]){px("#3a2e22",gx-1,gy-50,6,50);px("#8a7a6a",gx,gy-50,4,50);for(let y=gy-46;y<gy;y+=8)px("#6f6252",gx,y,4,1);px("#5f8a4a",gx,gy-30,2,3)}
+    px("#3a2e22",68,gy-56,46,7);px("#d9a441",69,gy-55,44,5);for(let i=0;i<6;i++)px("#8a5a10",72+i*7,gy-54,3,3);px("#ffcf3f",88,gy-64,6,8);px("#3a1a08",90,gy-62,2,4)}
+  else if(camY<14){const gy=-camY;px("#3a2a2a",0,gy,74,14);px("#3a2a2a",106,gy,74,14);px("#5fbf5a",0,gy,74,2);px("#5fbf5a",106,gy,74,2);
     px("#2b3048",72,gy-58,2,58);px("#2b3048",106,gy-58,2,58);px("#2b3048",72,gy-58,36,2);for(let i=0;i<5;i++)px("#2b3048",74+i*7,gy-56+i*11,2,2);
     px("#c9a14a",86,gy-66,8,8);px("#2b3048",88,gy-64,4,4)}
   /* front features */
@@ -948,7 +976,7 @@ const SCR=["sMenu","sPlay","sOver","sBottom","sHall","sColl","sAbyss"];
 const show=id=>{for(const s of SCR)$(s).hidden=s!==id;if(innerWidth<=900&&id!=="sPlay")$("con").scrollIntoView({block:"nearest"})};
 function setAcc(lv){document.documentElement.style.setProperty("--acc",REALMC[zoneOfLv(Math.max(1,Math.min(lv,CFG.levels)))])}
 function menu(){clearInterval(timer);hideReveal();clearTimeout(popTO);popFn=null;$("lvp").classList.remove("show");run=null;bottomMode=false;endlessView=false;elevY=0;$("btag").classList.remove("on");$("hNeed").hidden=true;$("hLv").textContent="LV 0/"+CFG.levels;$("hMode").textContent="depth";rail(0);setAcc(1);setAmb(true);
-  const n=weekNo(),[wn,wc]=wkInfo(n);$("wkName").textContent=`RIFT ${pad(n)} · ${wn.toUpperCase()}`;$("weekCard").style.setProperty("--wk",wc);countdown();
+  const n=weekNo(),[wn,wc]=wkInfo(n);$("wkName").textContent=`RIFT ${pad(n)} · NOW OPEN`;$("wkTitle").textContent=wn;$("mapTitle").classList.remove("off");$("mtRift").textContent=`RIFT ${pad(n)}`;$("mtName").textContent=wn;$("weekCard").style.setProperty("--wk",wc);countdown();
   $("thrList").innerHTML=CFG.thr.map(([l,p])=>`<span>LV ${l}: top ${p}%</span>`).join("");
   $("ladder").innerHTML=TIERS.map((t,i)=>`<span>${gemSvg(i)}${t[0]}<em>${pctS(t[1])} · ${t[4]} pts</em></span>`).join("");
   const d=getDisc(),fd=ZONES.filter((_,r)=>d.lv>=r*5+1).length;$("abTabSub").textContent=`${fd} of 8 realms discovered${d.bottom?" · bottom found":""}`;
@@ -969,7 +997,7 @@ function realmsGallery(){const d=getDisc(),n=weekNo(),bn=themeOf(n).bottom;const
   for(const c of cards)if(c.open){const th=box.querySelector(`[data-r="${c.r}"]`);const cvv=c.bot?snap(c.y,true,480,210):snap(c.y,false,240,300);cvv.setAttribute("role","img");cvv.setAttribute("aria-label",c.name);th.appendChild(cvv)}}
 function countdown(){const n=weekNo(),ms=W0+n*WK-Date.now(),d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;$("wkReset").textContent=`40 levels to the bottom · next rift in ${d}d ${String(h).padStart(2,"0")}h ${String(m).padStart(2,"0")}m`}
 setInterval(()=>{if(!$("sMenu").hidden)countdown()},30000);
-function start(mode){audioInit();setAmb(true);hideReveal();run={mode,lv:1,used:new Set(),items:[],score:0,week:weekNo()};bottomMode=false;endlessView=mode==="endless";elevY=0;$("btag").classList.remove("on");$("hMode").textContent="0 pts";nextQ()}
+function start(mode){$("mapTitle").classList.add("off");audioInit();setAmb(true);hideReveal();run={mode,lv:1,used:new Set(),items:[],score:0,week:weekNo()};bottomMode=false;endlessView=mode==="endless";elevY=0;$("btag").classList.remove("on");$("hMode").textContent="0 pts";nextQ()}
 /* each map uses its own 40 prompts (TH.prompts = prompt texts; null = the 40 in the bank), shuffled per dive, never repeated in a dive */
 const MAPQ=(TH.prompts?PR.map((p,i)=>TH.prompts.includes(p.q)?i:-1).filter(i=>i>=0):PR.map((_,i)=>i)).slice(0,CFG.levels);
 function pickQ(){let pool=MAPQ.filter(i=>!run.used.has(i));if(!pool.length){run.used.clear();pool=MAPQ.slice()}const i=pool[Math.random()*pool.length|0];run.used.add(i);return i}
